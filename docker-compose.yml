@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  discord-bot:
+    build: .
+    container_name: discord-mini-bot
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - REPLY_PROB=${REPLY_PROB:-0.1}
+      - COOLDOWN_SEC=${COOLDOWN_SEC:-10}
+      - CHANNEL_WHITELIST=${CHANNEL_WHITELIST}
+    restart: unless-stopped
+    # Optional: mount logs directory
+    volumes:
+      - ./logs:/app/logs
+    # Optional: resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: '0.5'
+        reservations:
+          memory: 64M
+          cpus: '0.25'
